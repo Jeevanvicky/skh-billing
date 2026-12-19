@@ -62,11 +62,13 @@ textarea.in{min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;resize:v
 .netb[hidden]{display:none}
 </style>
 <div id="splash" role="img" aria-label="SRI KRISHNA HARDWARE">
-<div class="iv-sky" aria-hidden="true"></div><div class="iv-dawn" aria-hidden="true"></div><div class="iv-grid" aria-hidden="true"></div>
-<canvas id="ivCanvas" aria-hidden="true"></canvas><div class="iv-bloom" aria-hidden="true"></div>
+<div class="iv-sky" aria-hidden="true"></div><div class="iv-stars" id="ivStars" aria-hidden="true"></div><div class="iv-dawn" aria-hidden="true"></div><div class="iv-grid" aria-hidden="true"></div>
+<canvas id="ivCanvas" aria-hidden="true"></canvas><div class="iv-bloom" aria-hidden="true"></div><div class="iv-fest" id="ivFest" aria-hidden="true"></div>
+<button type="button" class="iv-snd" id="ivSnd" aria-label="Intro sound off. Tap to turn on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6M21 9l-4 6"/></svg></button>
 <div class="iv-core"><div class="iv-coinwrap"><div class="iv-coin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><defs><clipPath id="ivcc"><circle cx="60" cy="60" r="56"/></clipPath></defs><g clip-path="url(#ivcc)"><rect width="120" height="120" fill="#2BA3DE"/><path d="M0 72 C22 62 40 82 62 72 C84 62 100 78 120 68 V120 H0 Z" fill="#8ED6F5"/><path d="M0 77 C22 67 40 87 62 77 C84 67 100 83 120 73 V120 H0 Z" fill="#2F9E57"/></g><g transform="translate(3 7)"><path d="M54 63 C70 66 84 78 89 93 C72 92 58 82 54 63 Z" fill="#FFFFFF"/><rect x="38" y="31" width="13" height="61" rx="6.5" fill="#FFFFFF"/><path d="M53 64 L84 33" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/><circle cx="67.0" cy="50.0" r="2" fill="#2BA3DE"/><circle cx="73.2" cy="43.8" r="2" fill="#2BA3DE"/><circle cx="79.3" cy="37.7" r="2" fill="#2BA3DE"/><g transform="translate(44.5 30) scale(1.22) translate(-44.5 -30)"><path d="M44.5 13 C54 21 56 30 53 35.5 C50 41 39 41 36 35.5 C33 30 35 21 44.5 13 Z" fill="#FFFFFF"/><path d="M44.5 21 C49.5 25.5 51 31 49.3 34 C47.6 37 41.4 37 39.7 34 C38 31 39.5 25.5 44.5 21 Z" fill="#2F9E57"/><ellipse cx="44.5" cy="32" rx="3.2" ry="3.9" fill="#1479B8"/></g></g></g></svg><i class="iv-glint"></i></div>
 <svg class="iv-orbit" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="100" rx="96" ry="30"/><circle r="3.2" cx="0" cy="0"/></svg><i class="iv-wave"></i></div>
 <div class="iv-name"><b id="ivName" data-t="SRI KRISHNA">SRI KRISHNA</b><span>HARDWARE</span></div>
+<p class="iv-greet" id="ivGreet"></p>
 <div class="iv-load" aria-hidden="true"><div class="iv-bar"><i id="ivBar"></i></div><div class="iv-meta"><span id="ivStep">Loading prices</span><span id="ivPct">0%</span></div></div></div>
 </div>
 <div id="lock" hidden><svg width="64" height="64" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><defs><clipPath id="cycolor"><circle cx="60" cy="60" r="56"/></clipPath></defs><g clip-path="url(#cycolor)"><rect width="120" height="120" fill="#2BA3DE"/><path d="M0 72 C22 62 40 82 62 72 C84 62 100 78 120 68 V120 H0 Z" fill="#8ED6F5"/><path d="M0 77 C22 67 40 87 62 77 C84 67 100 83 120 73 V120 H0 Z" fill="#2F9E57"/></g><g transform="translate(3 7)"><path d="M54 63 C70 66 84 78 89 93 C72 92 58 82 54 63 Z" fill="#FFFFFF"/><rect x="38" y="31" width="13" height="61" rx="6.5" fill="#FFFFFF"/><path d="M53 64 L84 33" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/><circle cx="67.0" cy="50.0" r="2" fill="#2BA3DE"/><circle cx="73.2" cy="43.8" r="2" fill="#2BA3DE"/><circle cx="79.3" cy="37.7" r="2" fill="#2BA3DE"/><g transform="translate(44.5 30) scale(1.22) translate(-44.5 -30)"><path d="M44.5 13 C54 21 56 30 53 35.5 C50 41 39 41 36 35.5 C33 30 35 21 44.5 13 Z" fill="#FFFFFF"/><path d="M44.5 21 C49.5 25.5 51 31 49.3 34 C47.6 37 41.4 37 39.7 34 C38 31 39.5 25.5 44.5 21 Z" fill="#2F9E57"/><ellipse cx="44.5" cy="32" rx="3.2" ry="3.9" fill="#1479B8"/></g></g></g></svg><h2>Enter your PIN</h2><p id="lockMsg">To open SKH Billing</p><div class="dots" id="lockDots"><i></i><i></i><i></i><i></i></div>
@@ -848,7 +850,7 @@ label,.lab{display:block;font-size:14px;color:var(--mute);margin-bottom:6px;font
 #ivCanvas{position:absolute;inset:0;width:100%;height:100%}
 .iv-bloom{position:absolute;left:50%;top:46%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;border-radius:50%;background:radial-gradient(closest-side,#fff 0%,rgb(220 245 255/.85) 18%,rgb(220 245 255/0) 60%);opacity:0;transform:scale(.05);animation:ivbloom 1s cubic-bezier(.2,.7,.2,1) 1.45s forwards;pointer-events:none}
 @keyframes ivbloom{0%{opacity:0;transform:scale(.05)}25%{opacity:.95}100%{opacity:0;transform:scale(1)}}
-.iv-core{position:relative;display:grid;justify-items:center;gap:18px}
+.iv-core{position:relative;display:grid;justify-items:center;gap:16px;z-index:2}
 .iv-coinwrap{position:relative;width:min(46vw,200px);aspect-ratio:1;perspective:800px}
 .iv-coin{position:absolute;inset:0;border-radius:50%;opacity:0;transform-style:preserve-3d;animation:ivcoinin .3s ease 1.3s both,ividle 4s ease-in-out 1.9s infinite alternate;filter:drop-shadow(0 22px 30px rgb(10 70 100/.35));overflow:hidden}
 .iv-coin svg{display:block;width:100%;height:100%}
@@ -868,22 +870,101 @@ label,.lab{display:block;font-size:14px;color:var(--mute);margin-bottom:6px;font
 .iv-name b{display:block;font:900 clamp(26px,7.4vw,40px)/1 Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:.02em;color:#0F2F2A;white-space:pre}
 .iv-name span{display:block;margin-top:9px;font:600 clamp(13px,3.6vw,16px)/1 Archivo,system-ui,sans-serif;letter-spacing:.44em;padding-left:.44em;color:#1F8A4C;animation:ivspread 1s cubic-bezier(.2,.8,.2,1) 2.1s both}
 @keyframes ivspread{from{opacity:0;letter-spacing:0}}
+.iv-greet{margin:0;min-height:2.6em;text-align:center;font:600 14px/1.35 Archivo,system-ui,sans-serif;color:#3A4842;opacity:0;animation:ivnamein .5s ease 2.25s both}
+.iv-greet b{display:block;font-size:16px;color:#0F2F2A}
 .iv-load{width:min(62vw,230px);opacity:0;animation:ivnamein .4s ease 2s both}
 .iv-bar{height:4px;border-radius:999px;background:rgb(15 47 42/.1);overflow:hidden}
-.iv-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2BA3DE,#5ED0FF,#2F9E57);box-shadow:0 0 12px #5ED0FF}
-.iv-meta{display:flex;justify-content:space-between;margin-top:8px;font:600 12px/1 Archivo,system-ui,sans-serif;color:#5B6A63;font-variant-numeric:tabular-nums}
-@media(prefers-color-scheme:dark){.iv-dawn{background:radial-gradient(120% 80% at 50% 0%,#0F2A3C 0%,#0D1C1A 60%,#0E2416 100%)}.iv-name b{color:#E4F1EE}.iv-name span{color:#5FCB86}.iv-meta{color:#9FB7AF}.iv-bar{background:rgb(255 255 255/.1)}}
+.iv-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2BA3DE,#5ED0FF,#2F9E57);box-shadow:0 0 12px #5ED0FF;transition:width .25s ease}
+.iv-meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font:600 12px/1 Archivo,system-ui,sans-serif;color:#5B6A63;font-variant-numeric:tabular-nums}
+.iv-snd{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgb(31 111 143/.25);display:grid;place-items:center;cursor:pointer;color:#1F6F8F;background:rgb(255 255 255/.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,color .3s}
+.iv-snd svg{width:20px;height:20px}
+.iv-snd[aria-pressed=true]{color:#fff;background:rgb(47 158 87/.85)}
+.iv-stars{position:absolute;inset:0;display:none}
+.iv-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.2;animation:ivtw var(--t,3s) ease-in-out var(--d,0s) infinite alternate}
+@keyframes ivtw{to{opacity:.95}}
+#splash.tod-night .iv-stars{display:block}
+#splash.tod-night .iv-snd{color:#CFE8FF;background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.18)}
+#splash.tod-night .iv-dawn{background:radial-gradient(110% 70% at 50% 30%,#123552 0%,#0A1F33 55%,#040D16 100%)}
+#splash.tod-night .iv-bloom{background:radial-gradient(closest-side,#DDEBFF 0%,rgb(150 190 255/.6) 18%,transparent 60%)}
+#splash.tod-night .iv-name b,#splash.tod-night .iv-greet b{color:#EAF4FF}#splash.tod-night .iv-name span{color:#7FD8A0}#splash.tod-night .iv-greet,#splash.tod-night .iv-meta{color:#A9C0D6}#splash.tod-night .iv-bar{background:rgb(255 255 255/.12)}
+#splash.tod-evening .iv-dawn{background:radial-gradient(120% 80% at 50% 0%,#FFE6C8 0%,#FBD9C9 45%,#EADCEF 100%)}
+#splash.tod-evening .iv-bloom{background:radial-gradient(closest-side,#FFF4E0 0%,rgb(255 210 170/.8) 18%,transparent 60%)}
+#splash.tod-day .iv-dawn{background:radial-gradient(120% 80% at 50% 0%,#F4FBFF 0%,#EAF7EE 55%,#DDF0D2 100%)}
+@media(prefers-color-scheme:dark){#splash:not(.tod-night) .iv-dawn{background:radial-gradient(120% 80% at 50% 0%,#0F2A3C 0%,#0D1C1A 60%,#0E2416 100%)}#splash:not(.tod-night) .iv-name b,#splash:not(.tod-night) .iv-greet b{color:#E4F1EE}#splash:not(.tod-night) .iv-name span{color:#5FCB86}#splash:not(.tod-night) .iv-meta,#splash:not(.tod-night) .iv-greet{color:#9FB7AF}.iv-bar{background:rgb(255 255 255/.1)}}
+#splash.quick .iv-grid,#splash.quick #ivCanvas,#splash.quick .iv-bloom,#splash.quick .iv-wave,#splash.quick .iv-load{display:none}
+#splash.quick .iv-dawn{animation:none;opacity:1}
+#splash.quick .iv-coin{animation:ivquick .55s cubic-bezier(.2,1.2,.3,1) both,ividle 4s ease-in-out .6s infinite alternate}
+@keyframes ivquick{from{opacity:0;transform:scale(.8) rotateY(-30deg)}to{opacity:1;transform:none}}
+#splash.quick .iv-glint{animation-delay:.35s}#splash.quick .iv-orbit,#splash.quick .iv-orbit circle{animation-delay:.2s}
+#splash.quick .iv-name{animation-delay:.12s}#splash.quick .iv-name span{animation-delay:.18s}#splash.quick .iv-greet{animation-delay:.25s}
+.iv-fest{position:absolute;inset:0;pointer-events:none;z-index:1}
+.iv-diya{position:absolute;bottom:9%;width:44px;height:40px;opacity:0;animation:ivnamein .6s ease 1.7s both}
+.iv-diya .fl{transform-box:fill-box;transform-origin:50% 100%;animation:ivflick .18s ease-in-out infinite alternate}
+@keyframes ivflick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.12) rotate(3deg)}}
+.iv-spk{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFD166;box-shadow:0 0 8px #FFB703;animation:ivspk 1.6s ease-in-out infinite;opacity:0}
+@keyframes ivspk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.4)}}
+.iv-kite{position:absolute;top:12%;left:-80px;width:70px;animation:ivkite 6s cubic-bezier(.4,0,.6,1) .8s both}
+@keyframes ivkite{0%{transform:translate(0,40px) rotate(-12deg)}30%{transform:translate(38vw,-10px) rotate(8deg)}60%{transform:translate(62vw,20px) rotate(-6deg)}100%{transform:translate(110vw,-30px) rotate(10deg)}}
+.iv-toran{position:absolute;top:0;left:-2%;width:104%;height:90px;transform-origin:50% 0;animation:ivtoran 1s cubic-bezier(.2,1.2,.3,1) 1.5s both,ivswing 3s ease-in-out 2.5s infinite alternate}
+@keyframes ivtoran{from{transform:translateY(-100%)}}@keyframes ivswing{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+#splash.quick .iv-diya,#splash.quick .iv-toran{animation-delay:.2s}
 @media(prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#ivCanvas{display:none}}
 </style><script>(()=>{const sp=document.getElementById('splash');if(!sp)return;const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const cv=document.getElementById('ivCanvas'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W,H;
- const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+ const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const now=new Date(),h=now.getHours(),md=(now.getMonth()+1)*100+now.getDate(),Y=now.getFullYear();
+ let q=null;try{q=new URLSearchParams(location.search).get('intro')||(location.hash.match(/intro=(\w+)/)||[])[1]||null}catch{}
+ let fest=['diwali','sankranti','ugadi'].includes(q)?q:null;
+ if(!fest){if(md===114||md===115)fest='sankranti';else if(Y===2027&&md===407)fest='ugadi';else if(Y===2027&&md>=1028&&md<=1030)fest='diwali'}
+ const tod=['night','morning','day','evening'].includes(q)?q:(h<5||h>=19?'night':h<11?'morning':h<16?'day':'evening');
+ let full=true;try{const k=ymd(now);full=localStorage.getItem('skh.introDay')!==k||!!q;localStorage.setItem('skh.introDay',k)}catch{}
+ if(q==='quick')full=false;
+ sp.classList.add('tod-'+tod);if(fest)sp.classList.add('fest-'+fest);if(!full)sp.classList.add('quick');
+ window.__ivDur=RMq?500:full?3700:1300;
+ if(tod==='night'){const st=document.getElementById('ivStars');let s='';for(let i=0;i<70;i++){s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*70}%;--t:${2+Math.random()*3}s;--d:${-Math.random()*3}s;transform:scale(${.6+Math.random()*1.2})"></i>`}st.innerHTML=s}
+ const fz=document.getElementById('ivFest');
+ if(fest==='diwali'){let s='';const D=`<svg viewBox="0 0 44 40"><path class="fl" d="M22 2 C27 9 27 14 22 17 C17 14 17 9 22 2Z" fill="#FFB703"/><path class="fl" d="M22 7 C24.5 11 24.5 13.5 22 15 C19.5 13.5 19.5 11 22 7Z" fill="#FFF3B0"/><path d="M4 22 Q22 18 40 22 Q38 34 22 36 Q6 34 4 22Z" fill="#C8552B"/><path d="M8 24 Q22 21 36 24" stroke="#F4A259" stroke-width="2" fill="none"/></svg>`;
+   [10,28,46,64,82].forEach((x,i)=>{s+=`<div class="iv-diya" style="left:calc(${x}% - 22px);animation-delay:${(full?1.7:.2)+i*.08}s">${D}</div>`});
+   for(let i=0;i<26;i++)s+=`<i class="iv-spk" style="left:${Math.random()*100}%;top:${Math.random()*80}%;animation-delay:${(full?1.6:.2)+Math.random()*1.6}s"></i>`;fz.innerHTML=s}
+ if(fest==='sankranti'){fz.innerHTML=`<svg class="iv-kite" viewBox="0 0 70 120"><path d="M35 2 L64 34 L35 70 L6 34Z" fill="#E63946"/><path d="M35 2 L64 34 L35 34Z" fill="#FFB703"/><path d="M35 2 L35 70 M6 34 L64 34" stroke="#fff" stroke-width="2"/><path d="M35 70 Q28 82 36 92 Q44 102 34 116" stroke="#E63946" stroke-width="2" fill="none"/><path d="M30 84 l8 -3 M31 98 l8 -3" stroke="#FFB703" stroke-width="3"/></svg>`}
+ if(fest==='ugadi'){let s='<svg class="iv-toran" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 8 Q200 30 400 8" stroke="#8A5A2B" stroke-width="3" fill="none"/>';
+   for(let i=0;i<14;i++){const x=14+i*28,y=8+Math.sin(i/13*Math.PI)*20;s+=`<path d="M${x} ${y} C${x+9} ${y+16} ${x+8} ${y+42} ${x} ${y+58} C${x-8} ${y+42} ${x-9} ${y+16} ${x} ${y}Z" fill="${i%2?'#2F9E57':'#3FB26A'}"/><path d="M${x} ${y+4} L${x} ${y+54}" stroke="#1E6E3C" stroke-width="1"/>`;if(i%2)s+=`<circle cx="${x+14}" cy="${y+8}" r="6" fill="#F4A100"/><circle cx="${x+14}" cy="${y+8}" r="2.5" fill="#E86A00"/>`}
+   fz.innerHTML=s+'</svg>'}
+ const gr=document.getElementById('ivGreet');const hello=fest==='diwali'?'Happy Diwali':fest==='sankranti'?'Happy Sankranti':fest==='ugadi'?'Happy Ugadi':h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+ const greet=()=>{let line='';let B=window.__skhB;if(!Array.isArray(B)){try{B=JSON.parse(localStorage.getItem('bill.bills')||'null')}catch{B=null}}if(Array.isArray(B)){const y=new Date(now);y.setDate(y.getDate()-1);const yk=ymd(y),tk=ymd(now);
+   const sum=k=>B.filter(b=>!b.deleted&&b.date===k).reduce((a,b)=>[a[0]+(+b.total||0),a[1]+1],[0,0]);const ys=sum(yk),ts=sum(tk);
+   line=ts[1]?`Today so far ${inr(ts[0])} · ${ts[1]} ${ts[1]>1?'bills':'bill'}`:ys[1]?`Yesterday ${inr(ys[0])} · ${ys[1]} ${ys[1]>1?'bills':'bill'}`:''}
+  gr.innerHTML=`<b>${hello}, Krishna Murthy</b>${line}`};greet();
+ const snd=document.getElementById('ivSnd');let on=false;try{on=localStorage.getItem('skh.introSound')==='1'}catch{}
+ const ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>',OFF=snd.innerHTML;
+ const paint=()=>{snd.setAttribute('aria-pressed',on);snd.innerHTML=on?ON:OFF;snd.setAttribute('aria-label',on?'Intro sound on. Tap to turn off':'Intro sound off. Tap to turn on')};paint();
+ function flute(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=new A();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.03;
+  const m=ac.createGain();m.gain.value=.2;m.connect(ac.destination);const dl=ac.createDelay();dl.delayTime.value=.19;const fb=ac.createGain();fb.gain.value=.3;dl.connect(fb);fb.connect(dl);dl.connect(m);
+  [[587.33,0,.34],[659.25,.3,.34],[880,.6,1]].forEach(([f,s0,d])=>{const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(f*.985,t+s0);o.frequency.linearRampToValueAtTime(f,t+s0+.06);
+   const v=ac.createOscillator(),vg=ac.createGain();v.frequency.value=5.4;vg.gain.setValueAtTime(0,t+s0);vg.gain.linearRampToValueAtTime(f*.007,t+s0+d);v.connect(vg);vg.connect(o.frequency);
+   const hm=ac.createOscillator(),hg=ac.createGain();hm.type='sine';hm.frequency.value=f*2;hg.gain.value=.1;
+   const g=ac.createGain();g.gain.setValueAtTime(0,t+s0);g.gain.linearRampToValueAtTime(.9,t+s0+.07);g.gain.setValueAtTime(.75,t+s0+d-.15);g.gain.linearRampToValueAtTime(0,t+s0+d);
+   o.connect(g);hm.connect(hg);hg.connect(g);g.connect(m);g.connect(dl);[o,v,hm].forEach(x=>{x.start(t+s0);x.stop(t+s0+d+.05)})});
+  const N=ac.createBuffer(1,ac.sampleRate*1.7|0,ac.sampleRate),dd=N.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;
+  const ns=ac.createBufferSource();ns.buffer=N;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2200;bp.Q.value=.7;const ng=ac.createGain();
+  ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.035,t+.05);ng.gain.linearRampToValueAtTime(.01,t+.5);ng.gain.linearRampToValueAtTime(0,t+1.6);ns.connect(bp);bp.connect(ng);ng.connect(m);ns.start(t);
+  setTimeout(()=>{try{ac.close()}catch{}},2800)}catch{}}
+ snd.addEventListener('click',e=>{e.stopPropagation();on=!on;try{localStorage.setItem('skh.introSound',on?'1':'0')}catch{}paint();if(on)flute()});
+ if(on&&!RMq)setTimeout(flute,full?1400:300);
+ if(full&&!RMq)setTimeout(()=>{try{navigator.vibrate&&navigator.vibrate(18)}catch{}},1450);
+ if(!full||RMq){const w=setInterval(()=>{if(window.__skhB){greet();clearInterval(w)}},120);setTimeout(()=>clearInterval(w),2000);return}
  const nm=document.getElementById('ivName'),T=nm.dataset.t,G='ABCDEFGHKMNRSTUVWXZ0123456789';
- setTimeout(()=>{const t0=performance.now();const tick=t=>{const p=(t-t0)/650;nm.textContent=T.split('').map((c,i)=>c===' '?' ':p*T.length>i+2?c:G[Math.random()*G.length|0]).join('');if(p<1.6)requestAnimationFrame(tick);else nm.textContent=T};requestAnimationFrame(tick)},RMq?0:1650);
+ setTimeout(()=>{const t0=performance.now();const tick=t=>{const p=(t-t0)/650;nm.textContent=T.split('').map((c,i)=>c===' '?' ':p*T.length>i+2?c:G[Math.random()*G.length|0]).join('');if(p<1.6)requestAnimationFrame(tick);else nm.textContent=T};requestAnimationFrame(tick)},1650);
  const bar=document.getElementById('ivBar'),pct=document.getElementById('ivPct'),stp=document.getElementById('ivStep');
- setTimeout(()=>{const t0=performance.now(),D=1100;const tick=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3),v=Math.round(e*100);bar.style.width=v+'%';pct.textContent=v+'%';stp.textContent=v<45?'Loading prices':v<90?'Opening bills':'Ready';if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},RMq?0:2000);
- if(RMq)return;
- const src="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"512\" height=\"512\" role=\"img\" aria-label=\"SRI KRISHNA HARDWARE\"><g transform=\"translate(0 0) scale(1.0)\"><defs><clipPath id=\"cycolor\"><circle cx=\"60\" cy=\"60\" r=\"56\"/></clipPath></defs><g clip-path=\"url(#cycolor)\"><rect width=\"120\" height=\"120\" fill=\"#2BA3DE\"/><path d=\"M0 72 C22 62 40 82 62 72 C84 62 100 78 120 68 V120 H0 Z\" fill=\"#8ED6F5\"/><path d=\"M0 77 C22 67 40 87 62 77 C84 67 100 83 120 73 V120 H0 Z\" fill=\"#2F9E57\"/></g><g transform=\"translate(3 7)\"><path d=\"M54 63 C70 66 84 78 89 93 C72 92 58 82 54 63 Z\" fill=\"#FFFFFF\"/><rect x=\"38\" y=\"31\" width=\"13\" height=\"61\" rx=\"6.5\" fill=\"#FFFFFF\"/><path d=\"M53 64 L84 33\" stroke=\"#FFFFFF\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"67.0\" cy=\"50.0\" r=\"2\" fill=\"#2BA3DE\"/><circle cx=\"73.2\" cy=\"43.8\" r=\"2\" fill=\"#2BA3DE\"/><circle cx=\"79.3\" cy=\"37.7\" r=\"2\" fill=\"#2BA3DE\"/><g transform=\"translate(44.5 30) scale(1.22) translate(-44.5 -30)\"><path d=\"M44.5 13 C54 21 56 30 53 35.5 C50 41 39 41 36 35.5 C33 30 35 21 44.5 13 Z\" fill=\"#FFFFFF\"/><path d=\"M44.5 21 C49.5 25.5 51 31 49.3 34 C47.6 37 41.4 37 39.7 34 C38 31 39.5 25.5 44.5 21 Z\" fill=\"#2F9E57\"/><ellipse cx=\"44.5\" cy=\"32\" rx=\"3.2\" ry=\"3.9\" fill=\"#1479B8\"/></g></g></g></svg>";const img=new Image();img.onload=()=>{const N=120,off=document.createElement('canvas');off.width=off.height=N;const o=off.getContext('2d');o.drawImage(img,0,0,N,N);const d=o.getImageData(0,0,N,N).data;
-  const P=[];for(let y=0;y<N;y+=2)for(let x=0;x<N;x+=2){const i=(y*N+x)*4;if(d[i+3]<200)continue;P.push({tx:(x+1)/N,ty:(y+1)/N,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`,a:Math.random()*Math.PI*2,r:.6+Math.random()*1.4,z:.3+Math.random()*1.6,dl:Math.random()*.35})}
+ setTimeout(()=>{const t0=performance.now();let shown=0,gd=false;const tick=t=>{const tp=Math.min(1,(t-t0)/850)*100;const off=!navigator.onLine,el=t-t0,I=!!window.__skhI||el>450,B=!!window.__skhB||el>900;
+   const cap=B?100:I?85:40;const v=Math.min(tp,cap);shown+=(v-shown)*.25;if(v>=100&&shown>99.4)shown=100;const r=Math.round(shown);bar.style.width=r+'%';pct.textContent=r+'%';
+   stp.textContent=!I?'Loading prices':!B?'Opening bills':r>=100?(off?'Offline · using saved data':'Ready'):'Opening bills';
+   if(B&&!gd){gd=true;greet()}if(!sp.classList.contains('out')&&document.body.contains(sp))requestAnimationFrame(tick)};requestAnimationFrame(tick)},2000);
+ const gold=['#FFD166','#FFB703','#FB8500','#FFF3B0'];
+ const src="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"512\" height=\"512\" role=\"img\" aria-label=\"SRI KRISHNA HARDWARE\"><g transform=\"translate(0 0) scale(1.0)\"><defs><clipPath id=\"cycolor\"><circle cx=\"60\" cy=\"60\" r=\"56\"/></clipPath></defs><g clip-path=\"url(#cycolor)\"><rect width=\"120\" height=\"120\" fill=\"#2BA3DE\"/><path d=\"M0 72 C22 62 40 82 62 72 C84 62 100 78 120 68 V120 H0 Z\" fill=\"#8ED6F5\"/><path d=\"M0 77 C22 67 40 87 62 77 C84 67 100 83 120 73 V120 H0 Z\" fill=\"#2F9E57\"/></g><g transform=\"translate(3 7)\"><path d=\"M54 63 C70 66 84 78 89 93 C72 92 58 82 54 63 Z\" fill=\"#FFFFFF\"/><rect x=\"38\" y=\"31\" width=\"13\" height=\"61\" rx=\"6.5\" fill=\"#FFFFFF\"/><path d=\"M53 64 L84 33\" stroke=\"#FFFFFF\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"67.0\" cy=\"50.0\" r=\"2\" fill=\"#2BA3DE\"/><circle cx=\"73.2\" cy=\"43.8\" r=\"2\" fill=\"#2BA3DE\"/><circle cx=\"79.3\" cy=\"37.7\" r=\"2\" fill=\"#2BA3DE\"/><g transform=\"translate(44.5 30) scale(1.22) translate(-44.5 -30)\"><path d=\"M44.5 13 C54 21 56 30 53 35.5 C50 41 39 41 36 35.5 C33 30 35 21 44.5 13 Z\" fill=\"#FFFFFF\"/><path d=\"M44.5 21 C49.5 25.5 51 31 49.3 34 C47.6 37 41.4 37 39.7 34 C38 31 39.5 25.5 44.5 21 Z\" fill=\"#2F9E57\"/><ellipse cx=\"44.5\" cy=\"32\" rx=\"3.2\" ry=\"3.9\" fill=\"#1479B8\"/></g></g></g></svg>";const img=new Image();img.onload=()=>{const cv=document.getElementById('ivCanvas'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W,H;
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();
+  const N=120,off=document.createElement('canvas');off.width=off.height=N;const o=off.getContext('2d');o.drawImage(img,0,0,N,N);const d=o.getImageData(0,0,N,N).data;
+  const P=[];for(let y=0;y<N;y+=2)for(let x=0;x<N;x+=2){const i=(y*N+x)*4;if(d[i+3]<200)continue;P.push({tx:(x+1)/N,ty:(y+1)/N,c:fest==='diwali'&&Math.random()<.7?gold[Math.random()*4|0]:`rgb(${d[i]},${d[i+1]},${d[i+2]})`,a:Math.random()*Math.PI*2,r:.6+Math.random()*1.4,z:.3+Math.random()*1.6,dl:Math.random()*.35})}
   const coin=document.querySelector('.iv-coinwrap');const t0=performance.now(),D=1300;
   const frame=t=>{const el=(t-t0)/1000;cx.clearRect(0,0,W,H);const b=coin.getBoundingClientRect(),S=b.width,ox=b.left,oy=b.top;
    const fade=el>1.35?Math.max(0,1-(el-1.35)/.3):1;
@@ -891,8 +972,7 @@ label,.lab{display:block;font-size:14px;color:var(--mute);margin-bottom:6px;font
     const sw=(1-e)*(2.2+p.z),ang=p.a+(1-e)*3.2;const fx=ox+p.tx*S,fy=oy+p.ty*S;
     const x=fx+Math.cos(ang)*sw*S*.9,y=fy+Math.sin(ang)*sw*S*.55;
     const rr=p.r*(1-e)*2.4+S/120*1.15;cx.globalAlpha=Math.min(1,.3+e)*fade;cx.fillStyle=p.c;cx.beginPath();cx.arc(x,y,rr,0,6.283);cx.fill()}
-   cx.globalAlpha=1;
-   if(el<1.85&&!sp.classList.contains('out'))requestAnimationFrame(frame);else cx.clearRect(0,0,W,H)};
+   cx.globalAlpha=1;if(el<1.85&&!sp.classList.contains('out'))requestAnimationFrame(frame);else cx.clearRect(0,0,W,H)};
   requestAnimationFrame(frame)};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
 })();</script><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1765,9 +1845,9 @@ const SA=!window.claude?.use;
 const FB_V='10.12.2',cfgKey='skh.fb',pinKey='skh.pin';
 let unsub=[],fbApp=null,fbUser=null;
 function attachDb(d){unsub.forEach(u=>{try{u()}catch{}});unsub=[];db=d;
-  if(!d){items=LS.get('bill.items',{});bills=LS.get('bill.bills',[]);loaded=true;renderItems();renderQuick();renderHist();renderStats(false);return}
-  unsub.push(d.collection('items').onSnapshot(s=>{items={};s.docs.forEach(x=>{items[x.id]={...x.data(),id:x.id}});LS.set('bill.items',items);renderItems();renderQuick()}));
-  unsub.push(d.collection('bills').onSnapshot(s=>{bills=s.docs.map(x=>({...x.data(),id:x.id}));LS.set('bill.bills',bills);loaded=true;renderHist();validate(false);renderStats(false)}))}
+  if(!d){items=LS.get('bill.items',{});bills=LS.get('bill.bills',[]);loaded=true;window.__skhI=1;window.__skhB=bills;renderItems();renderQuick();renderHist();renderStats(false);return}
+  unsub.push(d.collection('items').onSnapshot(s=>{items={};s.docs.forEach(x=>{items[x.id]={...x.data(),id:x.id}});window.__skhI=1;LS.set('bill.items',items);renderItems();renderQuick()}));
+  unsub.push(d.collection('bills').onSnapshot(s=>{bills=s.docs.map(x=>({...x.data(),id:x.id}));LS.set('bill.bills',bills);loaded=true;window.__skhB=bills;renderHist();validate(false);renderStats(false)}))}
 const loadScript=src=>new Promise((r,j)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=()=>j(new Error('load'));document.head.appendChild(s)});
 async function fbInit(){const raw=LS.get(cfgKey,null);if(!raw)return false;
   if(!window.firebase){await loadScript(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-app-compat.js`);await loadScript(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-auth-compat.js`);await loadScript(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-firestore-compat.js`)}
@@ -1825,7 +1905,7 @@ $('iBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();
 if(SA&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 // splash
 (()=>{const sp=$('splash');if(!sp)return;const done=()=>{if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>sp.remove(),700);if(LS.get(pinKey,null))showLock('open')};
-  if(!SA){sp.remove();return}sp.addEventListener('click',done);setTimeout(done,RM()?600:3500)})();
+  if(!SA){sp.remove();return}sp.addEventListener('click',done);setTimeout(done,RM()?600:(window.__ivDur||3700))})();
 
 // ---- boot ----
 var SEED={"2-1-4-double-t": {"id": "2-1-4-double-t", "name": "2 1/4 double T", "price": 46}, "2-1-rc": {"id": "2-1-rc", "name": "2 × 1¼ RC", "price": 22}, "25-ml-gum": {"id": "25-ml-gum", "name": "25 ml Gum", "price": 8}, "250-ml-nandi-gum": {"id": "250-ml-nandi-gum", "name": "250 ml Nandi Gum", "price": 63}, "2in-color": {"id": "2in-color", "name": "2inch color", "price": 9.5}, "3-4-tap": {"id": "3-4-tap", "name": "3/4 Tap", "price": 55}, "3-4in-color": {"id": "3-4in-color", "name": "3/4 inch Color", "price": 5}, "50-ml-gum": {"id": "50-ml-gum", "name": "50 ml Gum", "price": 14}, "50-ml-nandi-gum": {"id": "50-ml-nandi-gum", "name": "50 ml Nandi Gum", "price": 14}, "ball-foot-valve": {"id": "ball-foot-valve", "name": "Ball foot valve", "price": 510}, "bore-closing-cap": {"id": "bore-closing-cap", "name": "Bore closing cap", "price": 275}, "check-foot-valve": {"id": "check-foot-valve", "name": "Check foot valve", "price": 260}, "double-blade": {"id": "double-blade", "name": "Double Blade", "price": 350}, "feviquick": {"id": "feviquick", "name": "Feviquick", "price": 540}, "ga-1-2-feet-bit": {"id": "ga-1-2-feet-bit", "name": "GA 1/2 feet bit", "price": 80}, "ga-1-feet-ga-bit": {"id": "ga-1-feet-ga-bit", "name": "GA 1 feet GA bit", "price": 160}, "ga-small-elbow": {"id": "ga-small-elbow", "name": "GA small elbow", "price": 90}, "jute-yarn": {"bagPrice": 9800, "id": "jute-yarn", "name": "Jute Yarn", "price": 190, "tare": 0, "unit": "kg"}, "m-seal": {"id": "m-seal", "name": "M-Seal", "price": 170}, "single-t-2-1-tee": {"id": "single-t-2-1-tee", "name": "Single T 2 × 1¼ Tee", "price": 42}, "white-tap-cover": {"id": "white-tap-cover", "name": "White Tap Cover", "price": 100}};
